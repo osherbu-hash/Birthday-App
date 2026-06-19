@@ -1,0 +1,912 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>המחברת של איה 🎨🔬</title>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Architects+Daughter&family=Heebo:wght@300;400;700;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --coral:    #ff7a6b;
+  --mint:     #6ee7b7;
+  --mustard:  #ffc857;
+  --lavender: #b39ddb;
+  --sky:      #7dd3e8;
+  --cream:    #fdf8f0;
+  --paper:    #fffdf8;
+  --ink:      #2d2a26;
+  --pencil:   #6b6358;
+  --line:     #e8ddc8;
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+
+body {
+  background: var(--cream);
+  background-image:
+    radial-gradient(circle at 10% 15%, rgba(255,122,107,0.06) 0%, transparent 30%),
+    radial-gradient(circle at 90% 80%, rgba(110,231,183,0.08) 0%, transparent 35%),
+    radial-gradient(circle at 50% 50%, rgba(179,157,219,0.05) 0%, transparent 40%);
+  font-family: 'Heebo', sans-serif;
+  color: var(--ink);
+  min-height: 100vh;
+  padding-bottom: 3rem;
+}
+
+.hand { font-family: 'Caveat', cursive; }
+
+/* paper texture overlay */
+body::before {
+  content:'';
+  position:fixed;
+  inset:0;
+  background-image: repeating-linear-gradient(0deg, transparent, transparent 31px, rgba(180,160,120,0.06) 31px, rgba(180,160,120,0.06) 32px);
+  pointer-events:none;
+  z-index: 1;
+  opacity: 0.5;
+}
+
+/* ══ COVER ══ */
+.cover {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 2rem 1.5rem;
+  position: relative;
+}
+
+.cover-tape {
+  position: absolute;
+  top: -10px;
+  width: 110px;
+  height: 36px;
+  background: repeating-linear-gradient(45deg, #fff5cc, #fff5cc 4px, #ffe9a3 4px, #ffe9a3 8px);
+  opacity: 0.85;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.cover-tape.left  { left: 8%; transform: rotate(-8deg); }
+.cover-tape.right { right: 8%; transform: rotate(7deg); }
+
+.cover-icons {
+  font-size: 2.5rem;
+  margin-bottom: 1rem;
+  display: flex;
+  gap: 1rem;
+}
+
+.cover-icons span { animation: float 3s ease-in-out infinite; }
+.cover-icons span:nth-child(2) { animation-delay: 0.5s; }
+.cover-icons span:nth-child(3) { animation-delay: 1s; }
+
+@keyframes float {
+  0%,100% { transform: translateY(0) rotate(0deg); }
+  50%     { transform: translateY(-12px) rotate(8deg); }
+}
+
+.cover-title {
+  font-family: 'Caveat', cursive;
+  font-weight: 700;
+  font-size: clamp(3.5rem, 14vw, 6rem);
+  color: var(--coral);
+  line-height: 0.9;
+  text-shadow: 3px 3px 0 rgba(255,122,107,0.15);
+  transform: rotate(-2deg);
+}
+
+.cover-sub {
+  font-family: 'Architects Daughter', cursive;
+  font-size: clamp(1rem, 4vw, 1.4rem);
+  color: var(--pencil);
+  margin-top: 0.5rem;
+  letter-spacing: 1px;
+}
+
+.cover-badge {
+  display: inline-block;
+  background: var(--mustard);
+  color: var(--ink);
+  font-family: 'Architects Daughter', cursive;
+  font-size: 1rem;
+  padding: 0.5rem 1.5rem;
+  border-radius: 50px;
+  margin: 1.5rem 0;
+  transform: rotate(-3deg);
+  box-shadow: 3px 3px 0 rgba(0,0,0,0.08);
+}
+
+.doodle-row {
+  display: flex;
+  gap: 1.5rem;
+  font-size: 1.8rem;
+  margin: 1rem 0 2rem;
+  opacity: 0.7;
+}
+
+.cta-open {
+  background: var(--coral);
+  color: white;
+  border: none;
+  padding: 1rem 2.5rem;
+  border-radius: 50px;
+  font-family: 'Architects Daughter', cursive;
+  font-size: 1.2rem;
+  cursor: pointer;
+  box-shadow: 0 6px 0 #e8604f, 0 8px 20px rgba(255,122,107,0.3);
+  transition: all 0.15s;
+}
+
+.cta-open:hover { transform: translateY(-2px); box-shadow: 0 8px 0 #e8604f, 0 10px 24px rgba(255,122,107,0.4); }
+.cta-open:active { transform: translateY(4px); box-shadow: 0 2px 0 #e8604f; }
+
+/* ══ NOTEBOOK ══ */
+#notebook {
+  display: none;
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 1.5rem 1rem;
+  position: relative;
+  z-index: 2;
+}
+
+#notebook.open { display: block; }
+
+/* TABS NAV */
+.tabs {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 0;
+  overflow-x: auto;
+  padding-bottom: 2px;
+}
+
+.tab {
+  flex-shrink: 0;
+  background: #f0e8d8;
+  border: 2px solid var(--ink);
+  border-bottom: none;
+  padding: 0.6rem 1.1rem;
+  border-radius: 12px 12px 0 0;
+  font-family: 'Architects Daughter', cursive;
+  font-size: 0.85rem;
+  cursor: pointer;
+  color: var(--pencil);
+  transition: all 0.15s;
+  white-space: nowrap;
+}
+
+.tab.active {
+  background: var(--paper);
+  color: var(--ink);
+  font-weight: 700;
+  transform: translateY(2px);
+}
+
+.tab:hover:not(.active) { background: #f8f0e0; }
+
+/* PAGE */
+.page {
+  display: none;
+  background: var(--paper);
+  border: 2px solid var(--ink);
+  border-radius: 0 12px 12px 12px;
+  padding: 1.5rem;
+  box-shadow: 6px 6px 0 rgba(45,42,38,0.08);
+  position: relative;
+}
+
+.page.active { display: block; animation: pageFlip 0.3s ease; }
+
+@keyframes pageFlip {
+  from { opacity: 0; transform: rotateY(-5deg); }
+  to   { opacity: 1; transform: rotateY(0); }
+}
+
+.page-pin {
+  position: absolute;
+  top: -14px;
+  right: 20px;
+  font-size: 1.8rem;
+  transform: rotate(15deg);
+}
+
+.page-title {
+  font-family: 'Caveat', cursive;
+  font-weight: 700;
+  font-size: 2.2rem;
+  color: var(--coral);
+  margin-bottom: 0.2rem;
+  transform: rotate(-1deg);
+}
+
+.page-sub {
+  font-family: 'Architects Daughter', cursive;
+  font-size: 0.85rem;
+  color: var(--pencil);
+  margin-bottom: 1.2rem;
+  border-bottom: 2px dashed var(--line);
+  padding-bottom: 0.8rem;
+}
+
+/* NOTE CARD */
+.note {
+  background: #fffef9;
+  border: 1.5px solid var(--line);
+  border-radius: 8px;
+  padding: 1rem;
+  margin-bottom: 1rem;
+  position: relative;
+}
+
+.note.washi::before {
+  content:'';
+  position: absolute;
+  top: -8px;
+  left: 50%;
+  transform: translateX(-50%) rotate(-2deg);
+  width: 70px;
+  height: 22px;
+  background: repeating-linear-gradient(45deg, var(--mint), var(--mint) 4px, #a8f0d0 4px, #a8f0d0 8px);
+  opacity: 0.8;
+}
+
+.note-tag {
+  display: inline-block;
+  font-family: 'Architects Daughter', cursive;
+  font-size: 0.72rem;
+  padding: 0.2rem 0.7rem;
+  border-radius: 20px;
+  margin-bottom: 0.5rem;
+  font-weight: 700;
+}
+
+.tag-art    { background: rgba(255,122,107,0.15); color: #d9483a; }
+.tag-sci    { background: rgba(125,211,232,0.2);  color: #1a7a93; }
+.tag-fun    { background: rgba(255,200,87,0.25);  color: #966a00; }
+.tag-both   { background: rgba(179,157,219,0.2);  color: #6a4d9e; }
+
+.note h3 {
+  font-size: 1.05rem;
+  font-weight: 700;
+  margin-bottom: 0.4rem;
+  color: var(--ink);
+  line-height: 1.3;
+}
+
+.note p {
+  font-size: 0.85rem;
+  line-height: 1.65;
+  color: #4a453d;
+}
+
+.note .hi { color: var(--coral); font-weight: 700; }
+.note .hi2 { color: #1a7a93; font-weight: 700; }
+
+.note-links {
+  margin-top: 0.6rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.note-link {
+  font-family: 'Heebo', sans-serif;
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 0.25rem 0.7rem;
+  border-radius: 20px;
+  text-decoration: none;
+  transition: all 0.15s;
+  display: inline-block;
+}
+
+.note-link:hover { transform: translateY(-1px); }
+.note-link.yt   { background: #ffe5e2; color: #d9483a; border: 1px solid #f5b8b0; }
+.note-link.wiki { background: #e0f4f8; color: #1a7a93; border: 1px solid #aee0ea; }
+.note-link.imdb { background: #fff3d6; color: #966a00; border: 1px solid #ffd980; }
+
+/* GRID */
+.note-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px,1fr));
+  gap: 0.7rem;
+  margin: 1rem 0;
+}
+
+.mini-note {
+  background: #fffef9;
+  border: 1.5px solid var(--line);
+  border-radius: 8px;
+  padding: 0.7rem;
+  text-align: center;
+  font-size: 0.72rem;
+  line-height: 1.5;
+}
+
+.mini-note .mn-icon { font-size: 1.5rem; margin-bottom: 0.3rem; display: block; }
+.mini-note strong { display: block; font-size: 0.78rem; margin-bottom: 0.2rem; }
+
+/* ══ COLOR MIXER ══ */
+.mixer-box {
+  background: linear-gradient(135deg, #fff8eb, #fff0f5);
+  border: 2px dashed var(--coral);
+  border-radius: 12px;
+  padding: 1.2rem;
+  margin: 1rem 0;
+  text-align: center;
+}
+
+.mixer-box h3 {
+  font-family: 'Caveat', cursive;
+  font-size: 1.5rem;
+  color: var(--coral);
+  margin-bottom: 0.3rem;
+}
+
+.mixer-box .mixer-hint {
+  font-family: 'Architects Daughter', cursive;
+  font-size: 0.8rem;
+  color: var(--pencil);
+  margin-bottom: 1rem;
+}
+
+.mixer-canvas-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.2rem;
+  flex-wrap: wrap;
+  margin-bottom: 1rem;
+}
+
+.color-slot {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  border: 3px solid white;
+  box-shadow: 0 3px 8px rgba(0,0,0,0.15);
+  cursor: pointer;
+  transition: transform 0.15s;
+}
+
+.color-slot:hover { transform: scale(1.1); }
+.color-slot.selected { box-shadow: 0 0 0 3px var(--ink), 0 3px 8px rgba(0,0,0,0.15); }
+
+.mix-arrow { font-size: 1.5rem; color: var(--pencil); }
+
+#mix-result {
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  border: 4px solid white;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+  background: #ddd;
+  transition: background 0.3s;
+}
+
+.mixer-label {
+  font-family: 'Architects Daughter', cursive;
+  font-size: 0.95rem;
+  color: var(--ink);
+  margin-top: 0.5rem;
+  min-height: 1.5rem;
+}
+
+.color-palette {
+  display: flex;
+  justify-content: center;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+
+/* ══ TIMELINE ══ */
+.timeline {
+  position: relative;
+  padding-right: 1.5rem;
+  margin: 1rem 0;
+}
+
+.timeline::before {
+  content:'';
+  position: absolute;
+  right: 6px;
+  top: 4px;
+  bottom: 4px;
+  width: 2px;
+  background: repeating-linear-gradient(0deg, var(--coral), var(--coral) 4px, transparent 4px, transparent 8px);
+}
+
+.tl-item {
+  position: relative;
+  margin-bottom: 1rem;
+  padding-right: 1rem;
+}
+
+.tl-item::before {
+  content:'●';
+  position: absolute;
+  right: -1.5rem;
+  top: 2px;
+  color: var(--coral);
+  font-size: 0.8rem;
+}
+
+.tl-date {
+  font-family: 'Architects Daughter', cursive;
+  font-size: 0.78rem;
+  color: var(--coral);
+  font-weight: 700;
+}
+
+.tl-text { font-size: 0.85rem; line-height: 1.6; color: #4a453d; }
+
+/* ══ FINALE ══ */
+.finale-page {
+  text-align: center;
+  padding: 1rem 0;
+}
+
+.finale-num {
+  font-family: 'Caveat', cursive;
+  font-weight: 700;
+  font-size: 7rem;
+  color: var(--coral);
+  line-height: 1;
+  transform: rotate(-2deg);
+  display: inline-block;
+}
+
+.finale-text {
+  font-family: 'Architects Daughter', cursive;
+  font-size: 1.1rem;
+  color: var(--pencil);
+  line-height: 2;
+  max-width: 380px;
+  margin: 1rem auto;
+}
+
+.finale-text .hi { color: var(--coral); font-weight: 700; }
+
+.boom-btn {
+  background: linear-gradient(135deg, var(--mint), #4dd9a8);
+  color: var(--ink);
+  border: none;
+  padding: 1rem 2.5rem;
+  border-radius: 50px;
+  font-family: 'Architects Daughter', cursive;
+  font-size: 1.1rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 5px 0 #2fae82, 0 7px 18px rgba(110,231,183,0.4);
+  transition: all 0.15s;
+  margin-top: 1rem;
+}
+
+.boom-btn:hover { transform: translateY(-2px); }
+.boom-btn:active { transform: translateY(4px); box-shadow: 0 1px 0 #2fae82; }
+
+/* confetti */
+@keyframes cfFall { to { transform: translateY(110vh) rotate(720deg); opacity:0; } }
+
+/* nav buttons */
+.page-nav {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 1.2rem;
+  padding-top: 1rem;
+  border-top: 2px dashed var(--line);
+}
+
+.nav-arrow {
+  background: var(--lavender);
+  color: white;
+  border: none;
+  padding: 0.5rem 1.2rem;
+  border-radius: 20px;
+  font-family: 'Architects Daughter', cursive;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.nav-arrow:hover { filter: brightness(1.1); transform: translateY(-1px); }
+.nav-arrow:disabled { opacity: 0.3; cursor: default; }
+</style>
+</head>
+<body>
+
+<!-- ══ COVER ══ -->
+<div class="cover" id="cover">
+  <div class="cover-tape left"></div>
+  <div class="cover-tape right"></div>
+  <div class="cover-icons">
+    <span>🎨</span><span>🔬</span><span>✏️</span>
+  </div>
+  <div class="cover-title">המחברת<br>של איה</div>
+  <div class="cover-sub hand">סקיצות, צבעים וגילויים ✨</div>
+  <div class="cover-badge">🎂 גיל 14 — 19.6.2026</div>
+  <div class="doodle-row">
+    <span>🌈</span><span>🧪</span><span>🖌️</span><span>⚗️</span><span>🎭</span>
+  </div>
+  <button class="cta-open" onclick="openNotebook()">פתחי את המחברת ←</button>
+</div>
+
+<!-- ══ NOTEBOOK ══ -->
+<div id="notebook">
+
+  <div class="tabs">
+    <button class="tab active" onclick="showPage(0,this)">🎂 ברוכה הבאה</button>
+    <button class="tab" onclick="showPage(1,this)">🌍 2012</button>
+    <button class="tab" onclick="showPage(2,this)">🎨 אמנות</button>
+    <button class="tab" onclick="showPage(3,this)">🔬 מדע</button>
+    <button class="tab" onclick="showPage(4,this)">🌈 מערבל צבעים</button>
+    <button class="tab" onclick="showPage(5,this)">🎉 סיום</button>
+  </div>
+
+  <!-- PAGE 0 — WELCOME -->
+  <div class="page active" id="page-0">
+    <div class="page-pin">📌</div>
+    <div class="page-title">היי איה! 👋</div>
+    <div class="page-sub">המחברת הזו נכתבה במיוחד בשבילך</div>
+
+    <div class="note washi">
+      <span class="note-tag tag-both">✨ ברוכה הבאה</span>
+      <h3>14 שנה של יצירה וסקרנות</h3>
+      <p>נולדת ב-<span class="hi">19 ביוני 2012</span> — היום בדיוק לפני 14 שנה. את אוהבת לצייר, ליצור, ולגלות איך העולם עובד. אז הכנתי לך מחברת מיוחדת שמשלבת <span class="hi">אמנות</span> ו<span class="hi2">מדע</span> — בדיוק כמוך.</p>
+    </div>
+
+    <div class="note-grid">
+      <div class="mini-note">
+        <span class="mn-icon">🎨</span>
+        <strong>אמנות</strong>
+        מה קרה בעולם האמנות ב-2012
+      </div>
+      <div class="mini-note">
+        <span class="mn-icon">🔬</span>
+        <strong>מדע</strong>
+        הגילוי המדעי הכי גדול בשנה שלך
+      </div>
+      <div class="mini-note">
+        <span class="mn-icon">🌈</span>
+        <strong>צבעים</strong>
+        מערבל צבעים אינטראקטיבי לשחק בו
+      </div>
+      <div class="mini-note">
+        <span class="mn-icon">🌍</span>
+        <strong>2012</strong>
+        העולם ביום ובשנה שנולדת
+      </div>
+    </div>
+
+    <div class="note">
+      <span class="note-tag tag-fun">💡 ידעת?</span>
+      <h3>ליאונרדו דה-וינצ'י היה גם אמן וגם מדען</h3>
+      <p>הציורים הכי מפורסמים בעולם (כמו המונה ליזה) נוצרו ע"י אדם שגם חקר אנטומיה, פיזיקה והנדסה. <span class="hi">אמנות ומדע תמיד היו קשורים</span> — בדיוק כמו אצלך.</p>
+    </div>
+
+    <div class="page-nav">
+      <button class="nav-arrow" disabled>→ הקודם</button>
+      <button class="nav-arrow" onclick="goNext()">הבא ←</button>
+    </div>
+  </div>
+
+  <!-- PAGE 1 — 2012 -->
+  <div class="page" id="page-1">
+    <div class="page-pin">📎</div>
+    <div class="page-title">העולם ב-2012 🌍</div>
+    <div class="page-sub">מה קרה בשנה ובחודש שנולדת</div>
+
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-date">🇮🇱 19 ביוני 2012 — יום הלידה שלך!</div>
+        <div class="tl-text">בדיוק ביום שנולדת, ישראל ושאר העולם המשיכו בחיי היום-יום — אבל בבית חולים אחד קרה הדבר הכי חשוב באותו יום.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-date">🔬 4 ביולי 2012 — שבועיים אחרייך!</div>
+        <div class="tl-text">מדענים ב-CERN הכריזו על גילוי <span class="hi2">בוזון היגס</span> — "חלקיק האלוהים" שמסביר איך לחלקיקים יש מסה. אחד הגילויים המדעיים הכי גדולים במאה ה-21 — וקרה כמעט ביום הולדתך!</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-date">🚀 6 באוגוסט 2012</div>
+        <div class="tl-text">רכב החלל <span class="hi2">Curiosity</span> נחת בהצלחה במאדים — אחת הנחיתות המסובכות בהיסטוריה. הוא עדיין פעיל היום ושולח תמונות מהכוכב האדום.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-date">🎨 יוני 2012</div>
+        <div class="tl-text">פיקסאר שחררו את <span class="hi">Brave</span> — סרט על נסיכה אמנית ולוחמת שלא מוכנה להתאים את עצמה לציפיות. דמות שמתאימה בול לרוח שלך.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-date">🥇 27 יולי — 12 אוגוסט 2012</div>
+        <div class="tl-text">אולימפיאדת <span class="hi">לונדון 2012</span> — ישראל זכתה במדליית ברונזה בקיאקים. את נולדת לקיץ אולימפי.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-date">🎵 כל 2012</div>
+        <div class="tl-text">"<span class="hi">Gangnam Style</span>" של פסיי הפך לסרטון היוטיוב הראשון בהיסטוריה שעבר מיליארד צפיות. כל העולם רקד אותו ריקוד מצחיק.</div>
+      </div>
+    </div>
+
+    <div class="note">
+      <span class="note-tag tag-both">🎬 לצפייה</span>
+      <h3>קישורים לשנה שלך</h3>
+      <div class="note-links">
+        <a class="note-link yt" href="https://www.youtube.com/watch?v=9bZkp7q19f0" target="_blank" rel="noopener">▶ Gangnam Style</a>
+        <a class="note-link imdb" href="https://www.imdb.com/title/tt1217209/" target="_blank" rel="noopener">🎬 Brave - IMDb</a>
+        <a class="note-link wiki" href="https://en.wikipedia.org/wiki/Higgs_boson" target="_blank" rel="noopener">📖 בוזון היגס</a>
+        <a class="note-link wiki" href="https://en.wikipedia.org/wiki/Curiosity_(rover)" target="_blank" rel="noopener">📖 Curiosity Rover</a>
+      </div>
+    </div>
+
+    <div class="page-nav">
+      <button class="nav-arrow" onclick="goPrev()">→ הקודם</button>
+      <button class="nav-arrow" onclick="goNext()">הבא ←</button>
+    </div>
+  </div>
+
+  <!-- PAGE 2 — ART -->
+  <div class="page" id="page-2">
+    <div class="page-pin">🖍️</div>
+    <div class="page-title">עולם האמנות 🎨</div>
+    <div class="page-sub">ציירים, צבעים וגילויים יצירתיים</div>
+
+    <div class="note washi">
+      <span class="note-tag tag-art">🖼️ 2012 באמנות</span>
+      <h3>"The Scream" נמכרה ב-120 מיליון דולר</h3>
+      <p>אחת מהגרסאות של הציור המפורסם "הצרחה" של אדוארד מונק נמכרה במכירה פומבית ב-2012 במחיר שיא לאותה תקופה. הציור שכולם מכירים — וגם את, כשנולדת, "צעקת" את צעקתך הראשונה לעולם 😄</p>
+      <div class="note-links">
+        <a class="note-link wiki" href="https://en.wikipedia.org/wiki/The_Scream" target="_blank" rel="noopener">📖 Wikipedia</a>
+      </div>
+    </div>
+
+    <div class="note">
+      <span class="note-tag tag-art">🎨 תיאוריית הצבע</span>
+      <h3>למה צבעים "מסתדרים" יחד? זה מדע!</h3>
+      <p>גלגל הצבעים שכל אמנית מכירה מבוסס על <span class="hi">פיזיקה של אור</span>. צבעים משלימים (כמו אדום-ירוק) יוצרים ניגוד חזק כי המוח שלנו תופס אותם כהפכים על גלגל הצבע. זה לא רק יופי — זה מדע של איך העין שלנו עובדת.</p>
+    </div>
+
+    <div class="note-grid">
+      <div class="mini-note">
+        <span class="mn-icon">🌻</span>
+        <strong>Van Gogh</strong>
+        השתמש בצבעים עזים כדי לבטא רגש — לפני שמדעני צבע הסבירו למה זה עובד
+      </div>
+      <div class="mini-note">
+        <span class="mn-icon">🔵</span>
+        <strong>Picasso</strong>
+        "תקופה כחולה" — צבע אחד יכול לספר סיפור שלם
+      </div>
+      <div class="mini-note">
+        <span class="mn-icon">🌀</span>
+        <strong>Yayoi Kusama</strong>
+        אמנית יפנית שיוצרת עולמות אינסופיים עם נקודות וצבע
+      </div>
+      <div class="mini-note">
+        <span class="mn-icon">🖌️</span>
+        <strong>Da Vinci</strong>
+        חקר אנטומיה כדי לצייר גוף אדם מושלם
+      </div>
+    </div>
+
+    <div class="note">
+      <span class="note-tag tag-fun">💭 השראה</span>
+      <h3>אמניות נשים שכדאי להכיר</h3>
+      <p><span class="hi">Frida Kahlo</span> — ציירה את עצמה וכאביה בכנות מוחלטת. <span class="hi">Georgia O'Keeffe</span> — צבעי מדבר ופרחים ענקיים. <span class="hi">Yayoi Kusama</span> — נקודות שמכסות עולמות שלמים. שלושתן יצרו עולם משלהן — בדיוק כמו שאת יכולה.</p>
+      <div class="note-links">
+        <a class="note-link wiki" href="https://en.wikipedia.org/wiki/Frida_Kahlo" target="_blank" rel="noopener">📖 Frida Kahlo</a>
+        <a class="note-link wiki" href="https://en.wikipedia.org/wiki/Yayoi_Kusama" target="_blank" rel="noopener">📖 Yayoi Kusama</a>
+      </div>
+    </div>
+
+    <div class="page-nav">
+      <button class="nav-arrow" onclick="goPrev()">→ הקודם</button>
+      <button class="nav-arrow" onclick="goNext()">הבא ←</button>
+    </div>
+  </div>
+
+  <!-- PAGE 3 — SCIENCE -->
+  <div class="page" id="page-3">
+    <div class="page-pin">🧷</div>
+    <div class="page-title">מעבדת המדע 🔬</div>
+    <div class="page-sub">גילויים מדהימים מהשנה שנולדת</div>
+
+    <div class="note washi">
+      <span class="note-tag tag-sci">⚛️ הגילוי הגדול</span>
+      <h3>בוזון היגס — "חלקיק האלוהים"</h3>
+      <p>ב-4 ביולי 2012 — פחות משבועיים אחרי שנולדת — מדענים ב-CERN בשוויץ הכריזו שמצאו את <span class="hi2">בוזון היגס</span>. זה חלקיק שמסביר למה לדברים יש מסה בכלל. בלעדיו, שום דבר ביקום לא היה יכול להיות מוצק — לא כוכבים, לא כדור הארץ, ולא את.</p>
+      <div class="note-links">
+        <a class="note-link wiki" href="https://en.wikipedia.org/wiki/Higgs_boson" target="_blank" rel="noopener">📖 Wikipedia</a>
+        <a class="note-link yt" href="https://www.youtube.com/watch?v=ToySnLPMo0Q" target="_blank" rel="noopener">▶ הסבר ב-YouTube</a>
+      </div>
+    </div>
+
+    <div class="note">
+      <span class="note-tag tag-sci">🚀 מאדים</span>
+      <h3>Curiosity נוחת על מאדים — נחיתה הכי קשה אי פעם</h3>
+      <p>הרכב הרובוטי שקל כמו מכונית קטנה הונחת על מאדים בעזרת "7 דקות של אימה" — רצף נחיתה מטורף עם מצנח-על וגלגלי רוקטות. הוא עדיין פעיל היום, 14 שנה אחרי, וממשיך לחקור.</p>
+      <div class="note-links">
+        <a class="note-link wiki" href="https://en.wikipedia.org/wiki/Curiosity_(rover)" target="_blank" rel="noopener">📖 Wikipedia</a>
+        <a class="note-link yt" href="https://www.youtube.com/watch?v=Ki_Af_o9Q9s" target="_blank" rel="noopener">▶ 7 דקות של אימה</a>
+      </div>
+    </div>
+
+    <div class="note-grid">
+      <div class="mini-note">
+        <span class="mn-icon">🌈</span>
+        <strong>צבע = אור</strong>
+        כל צבע הוא אורך גל אחר של אור — אדום הכי ארוך, סגול הכי קצר
+      </div>
+      <div class="mini-note">
+        <span class="mn-icon">👁️</span>
+        <strong>איך אנחנו רואים צבע</strong>
+        תאי קונוס בעין שלנו קולטים אדום, ירוק וכחול — ומערבבים אותם במוח
+      </div>
+      <div class="mini-note">
+        <span class="mn-icon">🐙</span>
+        <strong>תמנון</strong>
+        רואה בעצם בשחור-לבן אבל יכול לשנות צבע עור — תעלומה מדעית
+      </div>
+      <div class="mini-note">
+        <span class="mn-icon">🦋</span>
+        <strong>פרפרים</strong>
+        רואים צבעים שאנחנו לא יכולים בכלל לדמיין — אולטרה-סגול
+      </div>
+    </div>
+
+    <div class="note">
+      <span class="note-tag tag-fun">🧪 ניסוי לנסות</span>
+      <h3>איך ליצור את כל צבעי הקשת מאור לבן</h3>
+      <p>קחי כוס מים שקופה, שימי אותה ליד חלון בשמש, עם דף לבן מתחת. <span class="hi">תראי קשת בענן קטנה!</span> זה בדיוק מה שקורה כשטיפות גשם שוברות אור שמש — מים מתנהגים כמו פריזמה זעירה.</p>
+    </div>
+
+    <div class="page-nav">
+      <button class="nav-arrow" onclick="goPrev()">→ הקודם</button>
+      <button class="nav-arrow" onclick="goNext()">הבא ←</button>
+    </div>
+  </div>
+
+  <!-- PAGE 4 — COLOR MIXER -->
+  <div class="page" id="page-4">
+    <div class="page-pin">🎨</div>
+    <div class="page-title">מערבל הצבעים 🌈</div>
+    <div class="page-sub">לחצי על שני צבעים וראי מה קורה (זה גם אמנות וגם מדע!)</div>
+
+    <div class="mixer-box">
+      <h3>בחרי שני צבעים לערבב ✨</h3>
+      <p class="mixer-hint">לחצי על צבע ראשון, ואז על צבע שני</p>
+
+      <div class="mixer-canvas-wrap">
+        <div id="mix-result"></div>
+      </div>
+      <div class="mixer-label" id="mix-label">בחרי צבעים כדי להתחיל...</div>
+
+      <div class="color-palette" id="palette">
+        <div class="color-slot" data-color="#ff3b30" style="background:#ff3b30" onclick="pickColor(this,'#ff3b30','אדום')"></div>
+        <div class="color-slot" data-color="#ffcc00" style="background:#ffcc00" onclick="pickColor(this,'#ffcc00','צהוב')"></div>
+        <div class="color-slot" data-color="#007aff" style="background:#007aff" onclick="pickColor(this,'#007aff','כחול')"></div>
+        <div class="color-slot" data-color="#34c759" style="background:#34c759" onclick="pickColor(this,'#34c759','ירוק')"></div>
+        <div class="color-slot" data-color="#ff2d92" style="background:#ff2d92" onclick="pickColor(this,'#ff2d92','ורוד')"></div>
+        <div class="color-slot" data-color="#5856d6" style="background:#5856d6" onclick="pickColor(this,'#5856d6','סגול')"></div>
+        <div class="color-slot" data-color="#ff9500" style="background:#ff9500" onclick="pickColor(this,'#ff9500','כתום')"></div>
+        <div class="color-slot" data-color="#ffffff" style="background:#ffffff;border-color:#ccc" onclick="pickColor(this,'#ffffff','לבן')"></div>
+      </div>
+    </div>
+
+    <div class="note">
+      <span class="note-tag tag-both">🔬 למה זה עובד ככה?</span>
+      <h3>ערבוב צבעים זה כימיה!</h3>
+      <p>כשמערבבים <span class="hi">צבעי צבע (פיגמנט)</span> — כמו צבעי מים או אקריליק — כל צבע "בולע" חלק מהאור ומשקף את השאר. ערבוב = פחות אור מוחזר = צבע כהה יותר. זה ההפך מערבוב <span class="hi2">אור</span> (כמו במסך) — שם ערבוב = יותר אור = יותר בהיר, עד שמגיעים ללבן.</p>
+    </div>
+
+    <div class="page-nav">
+      <button class="nav-arrow" onclick="goPrev()">→ הקודם</button>
+      <button class="nav-arrow" onclick="goNext()">הבא ←</button>
+    </div>
+  </div>
+
+  <!-- PAGE 5 — FINALE -->
+  <div class="page" id="page-5">
+    <div class="finale-page">
+      <div class="finale-num">14</div>
+      <div class="finale-text">
+        14 שנה מאז ה-19 ביוני 2012 —<br>
+        השנה שבה גילו את <span class="hi">בוזון היגס</span>,<br>
+        Curiosity נחת על מאדים,<br>
+        ו<span class="hi">איה</span> נחתה על כדור הארץ.<br><br>
+        ממשיכי לצייר, לשאול שאלות,<br>
+        ולערבב צבעים שעוד לא קיימים. 🎨🔬
+      </div>
+      <button class="boom-btn" onclick="boom()">🎉 מזל טוב איה!</button>
+    </div>
+
+    <div class="page-nav">
+      <button class="nav-arrow" onclick="goPrev()">→ הקודם</button>
+      <button class="nav-arrow" disabled>הבא ←</button>
+    </div>
+  </div>
+
+</div><!-- /notebook -->
+
+<div id="confetti-wrap" style="position:fixed;inset:0;pointer-events:none;z-index:9999;overflow:hidden;"></div>
+
+<script>
+function openNotebook() {
+  document.getElementById('cover').style.display = 'none';
+  document.getElementById('notebook').classList.add('open');
+  window.scrollTo(0,0);
+}
+
+let currentPage = 0;
+const totalPages = 6;
+
+function showPage(n, tabEl) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('page-' + n).classList.add('active');
+  if (tabEl) tabEl.classList.add('active');
+  else document.querySelectorAll('.tab')[n].classList.add('active');
+  currentPage = n;
+  document.getElementById('notebook').scrollIntoView({behavior:'smooth', block:'start'});
+}
+
+function goNext() { if (currentPage < totalPages-1) showPage(currentPage+1); }
+function goPrev() { if (currentPage > 0) showPage(currentPage-1); }
+
+// ── Color mixer ──
+let firstColor = null, firstName = null;
+
+function pickColor(el, hex, name) {
+  if (!firstColor) {
+    document.querySelectorAll('.color-slot').forEach(s => s.classList.remove('selected'));
+    el.classList.add('selected');
+    firstColor = hex;
+    firstName = name;
+    document.getElementById('mix-label').textContent = `${name} + ? `;
+  } else {
+    const mixed = mixColors(firstColor, hex);
+    document.getElementById('mix-result').style.background = mixed;
+    document.getElementById('mix-label').textContent = `${firstName} + ${name} = ✨`;
+    document.querySelectorAll('.color-slot').forEach(s => s.classList.remove('selected'));
+    firstColor = null;
+    firstName = null;
+  }
+}
+
+function mixColors(hex1, hex2) {
+  const c1 = hexToRgb(hex1), c2 = hexToRgb(hex2);
+  // Subtractive-ish mixing for paint feel: average then darken slightly
+  const r = Math.round((c1.r + c2.r) / 2 * 0.92);
+  const g = Math.round((c1.g + c2.g) / 2 * 0.92);
+  const b = Math.round((c1.b + c2.b) / 2 * 0.92);
+  return `rgb(${r},${g},${b})`;
+}
+
+function hexToRgb(hex) {
+  const v = parseInt(hex.slice(1), 16);
+  return { r: (v>>16)&255, g: (v>>8)&255, b: v&255 };
+}
+
+// ── Confetti ──
+function boom() {
+  const colors = ['#ff7a6b','#6ee7b7','#ffc857','#b39ddb','#7dd3e8','#ff2d92'];
+  const wrap = document.getElementById('confetti-wrap');
+  for (let i = 0; i < 110; i++) {
+    const p = document.createElement('div');
+    const shapes = ['50%','2px'];
+    p.style.cssText = `
+      position:absolute;
+      left:${Math.random()*100}%;
+      top:-20px;
+      width:${Math.random()*10+6}px;
+      height:${Math.random()*10+6}px;
+      background:${colors[Math.floor(Math.random()*colors.length)]};
+      border-radius:${shapes[Math.floor(Math.random()*2)]};
+      animation:cfFall ${Math.random()*2.5+2}s linear ${Math.random()*0.8}s both;
+      opacity:1;
+    `;
+    wrap.appendChild(p);
+    setTimeout(() => p.remove(), 4500);
+  }
+}
+</script>
+</body>
+</html>
